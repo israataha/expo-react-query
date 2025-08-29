@@ -1,6 +1,14 @@
 import { Text, View } from 'react-native';
 
+import { usePokemon } from '../hooks/usePokemon';
+
 export default function Index() {
+  const { data, isPending, isError, error } = usePokemon();
+
+  if (isPending) return <Text>Loading...</Text>;
+  if (isError) return <Text>Error: {error.message}</Text>;
+  if (!data) return <Text>No data</Text>;
+
   return (
     <View
       style={{
@@ -8,7 +16,9 @@ export default function Index() {
         justifyContent: 'center',
         alignItems: 'center',
       }}>
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      {data.map(pokemon => (
+        <Text key={pokemon.name}>{pokemon.name}</Text>
+      ))}
     </View>
   );
 }
