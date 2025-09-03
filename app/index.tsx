@@ -5,9 +5,9 @@ import { usePokemon } from '../hooks/usePokemon';
 export default function Index() {
   const { data, isPending, isError, error } = usePokemon();
 
-  if (isPending) return <Text>Loading...</Text>;
-  if (isError) return <Text>Error: {error.message}</Text>;
-  if (!data) return <Text>No data</Text>;
+  if (isPending) return <Text>Loading Pokemon...</Text>;
+  if (isError) return <Text>Error loading Pokemon: {error.message}</Text>;
+  if (!data || data.length === 0) return <Text>No Pokemon to display</Text>;
 
   return (
     <View
